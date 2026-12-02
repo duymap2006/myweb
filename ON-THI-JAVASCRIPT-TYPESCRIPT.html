@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ôn cuối kỳ JavaScript &amp; TypeScript</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #19252b;
+  background: #f4f2eb;
+  --paper: #fffefa;
+  --line: #d9ded5;
+  --muted: #45565d;
+  --green: #155947;
+  --soft: #e8f3ea;
+  --red: #8d342b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, pre:focus-visible {
+  outline: 3px solid #397862;
+  outline-offset: 3px;
+}
+button, a, label { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+header { background: #112a28; color: #f3f9ef; }
+.header-inner, .layout { max-width: 1220px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 52px); }
+.header-inner { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
+.brand { letter-spacing: .13em; font: 700 .75rem ui-monospace, monospace; color: #b6e0c8; text-transform: uppercase; display: block; margin-bottom: 7px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.25rem, 3.4vw, 2.05rem); letter-spacing: -.035em; line-height: 1.12; }
+.header-button { background: transparent; color: inherit; border: 1px solid #668d80; border-radius: 8px; padding: 9px 13px; white-space: nowrap; }
+.header-button:hover { background: #23463d; }
+.skip { position: absolute; left: 16px; top: 10px; transform: translateY(-150%); padding: 8px 12px; color: var(--green); background: white; z-index: 10; }
+.skip:focus { transform: none; }
+.layout { padding-top: 34px; padding-bottom: 48px; }
+.setup { max-width: 870px; margin: 12px auto; }
+.sheet, .rail { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+.sheet { padding: clamp(18px, 4vw, 38px); }
+h2 { font-size: clamp(1.32rem, 3.1vw, 1.95rem); line-height: 1.23; letter-spacing: -.025em; }
+h3 { font-size: 1.05rem; }
+.intro { color: var(--muted); line-height: 1.65; margin-top: 12px; max-width: 64ch; }
+.summary-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 25px; }
+.tag { display: inline-block; background: var(--soft); color: #214e40; padding: 5px 9px; border-radius: 6px; font-size: .79rem; font-weight: 700; }
+.quiz-grid { display: grid; grid-template-columns: minmax(0, 1fr) 252px; align-items: start; gap: 20px; }
+.rail { position: sticky; top: 16px; padding: 17px; }
+.rail-title { display: flex; gap: 10px; justify-content: space-between; align-items: start; }
+.count { font-size: .84rem; color: var(--muted); margin-top: 3px; }
+progress { display: block; width: 100%; height: 9px; margin: 14px 0; accent-color: var(--green); }
+.grid-title { font-weight: 700; font-size: .83rem; color: var(--muted); margin: 13px 0 7px; }
+.q-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.q-index { padding: 0; min-height: 34px; border-radius: 5px; border: 1px solid var(--line); color: #243c3a; background: #f9faf6; font-size: .8rem; }
+.q-index:hover { border-color: var(--green); }
+.q-index[data-state="correct"] { background: #e1f0e3; border-color: #8db69d; }
+.q-index[data-state="wrong"] { background: #fae6e1; color: var(--red); border-color: #d2a098; }
+.q-index[aria-current="step"] { box-shadow: inset 0 0 0 2px var(--green); font-weight: 800; }
+.rail .primary { width: 100%; margin-top: 15px; }
+.mobile-nav { display: none; }
+.question-meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.q-number { font: 700 .81rem ui-monospace, monospace; color: var(--muted); }
+.context { margin: 13px 0 17px; color: var(--muted); line-height: 1.63; }
+pre { margin: 0 0 20px; padding: 16px; border-radius: 8px; background: #172b2c; color: #e2f3e8; overflow: auto; font: .86rem/1.66 ui-monospace, Consolas, monospace; tab-size: 2; }
+.options { display: grid; gap: 8px; }
+.option { display: grid; grid-template-columns: 28px 1fr; gap: 11px; align-items: start; background: #fafbf7; border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; color: inherit; text-align: left; line-height: 1.6; overflow-wrap: anywhere; }
+.option .letter { display: grid; place-items: center; min-height: 26px; border-radius: 5px; background: #e9efe6; color: var(--green); font-weight: 800; }
+.option:hover:not(:disabled) { border-color: #43816e; background: #e8f5ed; }
+.option:disabled { opacity: 1; }
+.option[data-result="correct"] { border-color: #539872; background: #e2f1e6; }
+.option[data-result="wrong"] { border-color: #b36c60; background: #fae7e2; }
+.option[data-result="correct"] .letter { background: #b9dfc4; }
+.option[data-result="wrong"] .letter { background: #f3cbc3; color: var(--red); }
+.feedback { margin-top: 17px; border: 1px solid #a4c4b2; border-radius: 9px; padding: 13px 15px; background: #eef7ef; line-height: 1.56; }
+.feedback[data-result="wrong"] { background: #fcf0e9; border-color: #e0b8a6; }
+.feedback h3 { margin-bottom: 6px; scroll-margin-block: 16px; }
+.feedback ol { margin: 0; padding-left: 21px; }
+.feedback li + li { margin-top: 3px; }
+.controls, .result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-top: 20px; }
+.controls-right { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.primary, .secondary, .link-button { padding: 9px 13px; border-radius: 8px; min-height: 40px; border: 1px solid transparent; font-weight: 700; }
+.primary { background: #185747; color: #fff; }
+.primary:hover:not(:disabled) { background: #0d4335; }
+.secondary { background: #fffefa; color: #234c42; border-color: #aabeb4; }
+.secondary:hover:not(:disabled) { background: #e8f3ea; }
+.link-button { color: var(--green); background: transparent; padding-left: 8px; padding-right: 8px; }
+.link-button:hover:not(:disabled) { text-decoration: underline; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
+.metric { padding: 13px; border: 1px solid var(--line); background: #f3f7ef; border-radius: 8px; }
+.metric strong { display: block; color: var(--green); font-size: 1.42rem; line-height: 1.15; }
+.metric span { display: block; color: var(--muted); font-size: .88rem; margin-top: 5px; }
+.result-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
+.result-table td, .result-table th { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.result-table th:last-child, .result-table td:last-child { text-align: right; }
+.review-head { margin: 20px 0 10px; }
+.mistakes { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.mistakes button { width: 100%; text-align: left; font-weight: 500; }
+dialog { width: min(480px, calc(100% - 28px)); border: 1px solid var(--line); padding: 22px; border-radius: 12px; background: var(--paper); color: inherit; }
+dialog::backdrop { background: #132e2ade; }
+dialog menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 0; margin: 17px 0 0; }
+@media (max-width: 850px) {
+  .quiz-grid { grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; }
+  .rail { padding: 12px; }
+}
+@media (max-width: 630px) {
+  .layout { padding-top: 17px; }
+  .quiz-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; order: 2; }
+  .q-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .mobile-nav { display: inline-flex; margin-top: 13px; }
+}
+@media (max-width: 390px) {
+  .q-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header>
+  <div class="header-inner">
+    <div><span class="brand">Đề ôn cuối kỳ</span><h1>JavaScript &amp; TypeScript</h1></div>
+    <button type="button" id="reset" class="header-button" hidden>Làm lại</button>
+  </div>
+</header>
+<main id="main" class="layout">
+  <section id="setup" class="sheet setup" aria-labelledby="setup-title">
+    <h2 id="setup-title" tabindex="-1">Trắc nghiệm theo tình huống</h2>
+    <p class="intro">Đọc đoạn mã hoặc lần theo luồng chạy trước khi chọn. Khi bạn chọn một phương án, câu trả lời được chốt và lời giải hiện ngay bên dưới.</p>
+    <div class="summary-topics">
+      <span class="tag">12 câu JavaScript</span><span class="tag">12 câu TypeScript</span><span class="tag">12 câu luồng ứng dụng</span><span class="tag">14 câu tình huống tổng hợp</span>
+    </div>
+    <button type="button" class="primary" id="start">Bắt đầu làm 50 câu</button>
+  </section>
+  <div id="quiz" class="quiz-grid" hidden>
+    <section class="sheet" aria-labelledby="question-title">
+      <div class="question-meta"><span id="question-topic" class="tag"></span><span id="question-number" class="q-number"></span></div>
+      <h2 id="question-title" tabindex="-1"></h2>
+      <p id="question-context" class="context"></p>
+      <pre id="code-block" tabindex="0" aria-label="Đoạn mã trong câu hỏi"><code id="question-code"></code></pre>
+      <div id="options" class="options" role="group" aria-label="Chọn một đáp án để chốt câu"></div>
+      <section id="feedback" aria-labelledby="answer-title" class="feedback" hidden><h3 id="answer-title" tabindex="-1"></h3><ol id="explanation"></ol></section>
+      <div class="controls">
+        <button type="button" id="previous" class="secondary">Câu trước</button>
+        <div class="controls-right">
+          <button type="button" id="next" class="secondary">Câu tiếp</button>
+          <button type="button" id="back-summary" class="primary" hidden>Kết quả</button>
+        </div>
+      </div>
+      <a class="link-button mobile-nav" href="#question-nav">Đến danh sách câu</a>
+    </section>
+    <aside id="question-nav" class="rail" aria-labelledby="nav-title">
+      <div class="rail-title"><h3 id="nav-title">Danh sách câu</h3><span id="mode-label" class="tag"></span></div>
+      <p id="progress-label" class="count" aria-live="polite"></p>
+      <progress id="progress" max="50" value="0" aria-label="Tiến độ làm bài"></progress>
+      <nav id="question-grid" aria-label="Chọn câu hỏi"></nav>
+      <button type="button" id="finish" class="primary">Nộp bài</button>
+    </aside>
+  </div>
+  <section id="result" class="sheet setup" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">Kết quả của bạn</h2>
+    <div id="metrics" class="metrics"></div>
+    <h3>Kết quả theo chủ đề</h3>
+    <table class="result-table"><thead><tr><th scope="col">Chủ đề</th><th scope="col">Số câu đúng</th></tr></thead><tbody id="results-by-topic"></tbody></table>
+    <h3 id="review-title" class="review-head">Câu sai và câu bỏ trống</h3>
+    <ul id="mistakes" class="mistakes"></ul>
+    <div class="result-actions"><button type="button" id="review-all" class="secondary">Xem toàn bộ đáp án</button><button type="button" id="restart" class="primary">Làm đề lại</button></div>
+  </section>
+</main>
+<dialog id="confirm" aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2><p id="dialog-copy" class="intro"></p>
+  <form method="dialog"><menu><button value="cancel" class="secondary" autofocus>Quay lại</button><button id="accept" value="confirm" class="primary"></button></menu></form>
+</dialog>
+<noscript><p class="layout">Bật JavaScript trong trình duyệt để làm và chấm bài.</p></noscript>
+<script>
+'use strict';
+const topics = [
+  { title: "JavaScript", items: [
+    {"title":"Lọc và biến đổi dòng dữ liệu","context":"Đoạn sau chọn các dòng có điểm đạt chuẩn rồi chuẩn bị dữ liệu vẽ biểu đồ. Console in gì?","code":"const rows = [{ score: 8 }, { score: 0 }, { score: 5 }];\nconst points = rows\n  .filter(row => row.score >= 5)\n  .map(row => row.score * 2);\nconsole.log(points, rows.length);","options":["[16, 10] và 2","[16, 10] và 3","[16, 0, 10] và 3","[8, 5] và 2"],"answer":1,"steps":["filter tạo mảng mới chứa hai dòng có điểm 8 và 5.","map tạo mảng [16, 10]. Không thao tác nào đổi độ dài của rows, nên rows.length vẫn là 3."]},
+    {"title":"Sắp xếp bảng làm đổi danh sách gốc","context":"Giao diện cần sắp xếp bản xem trước. Sau khi gọi hàm, giá trị ở vị trí đầu của scores là gì?","code":"const scores = [7, 4, 9];\nconst preview = scores;\npreview.sort((a, b) => a - b);\nconsole.log(scores[0]);","options":["7","9","undefined","4"],"answer":3,"steps":["preview và scores giữ tham chiếu đến cùng một mảng.","sort thay đổi mảng tại chỗ, đưa 4 lên đầu. Có thể dùng [...scores].sort(...) để tạo bản xem trước độc lập."]},
+    {"title":"Giá trị mặc định trong báo cáo","context":"Báo cáo cần giữ nguyên điểm 0. Hai dòng console in gì?","code":"const result = { metrics: { score: 0 } };\nconsole.log(result.metrics?.score || 10);\nconsole.log(result.metrics?.score ?? 10);","options":["0 rồi 10","0 rồi 0","10 rồi 0","10 rồi 10"],"answer":2,"steps":["Biểu thức truy cập trả về 0.","|| chọn 10 vì 0 là falsy. ?? giữ 0 vì chỉ dùng vế phải khi vế trái là null hoặc undefined."]},
+    {"title":"Callback của ba nút tải tệp","context":"Ba callback được tạo khi dựng bảng, rồi được gọi lúc người dùng tương tác. Console in gì?","code":"const buttons = [];\nfor (var i = 0; i < 3; i++) {\n  buttons.push(() => i);\n}\nconsole.log(buttons.map(click => click()));","options":["[3, 3, 3]","[1, 2, 3]","[0, 1, 2]","[undefined, undefined, undefined]"],"answer":0,"steps":["var tạo một biến i dùng chung cho cả ba callback.","Khi vòng lặp kết thúc, i là 3. Ba callback đọc biến đó lúc được gọi. Dùng let sẽ tạo binding riêng cho từng lượt."]},
+    {"title":"Thứ tự log của tác vụ bất đồng bộ","context":"Giả sử chạy như một đoạn script độc lập trên trình duyệt. Các nhãn xuất hiện theo thứ tự nào?","code":"console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => {\n  console.log('C');\n  queueMicrotask(() => console.log('D'));\n});\nconsole.log('E');","options":["A B C D E","A E B C D","A E C D B","A C D E B"],"answer":2,"steps":["Phần đồng bộ in A rồi E.","Callback .then chạy trong hàng đợi microtask, in C và xếp D vào hàng đợi.","Trình duyệt xử lý D trước khi lấy tác vụ timer để in B."]},
+    {"title":"Loading khi đợi dữ liệu","context":"Console theo thứ tự nào nếu getRows trả về Promise đã hoàn thành như dưới đây?","code":"const getRows = () => Promise.resolve([1, 2]);\nasync function load() {\n  console.log('loading');\n  const rows = await getRows();\n  console.log(rows.length);\n}\nload();\nconsole.log('render');","options":["loading → 2 → render","loading → render → 2","loading → render","render → loading → 2"],"answer":1,"steps":["load chạy ngay đến await nên in loading trước.","Phần sau await tiếp tục qua microtask kể cả Promise đã hoàn thành. Dòng đồng bộ render in trước 2."]},
+    {"title":"Gọi đồng thời hai API","context":"loadSummary() đã bắt đầu và reject, còn loadChart() chưa xong nhưng sau đó sẽ resolve. Điều gì xảy ra khi gọi Promise.all([loadSummary(), loadChart()])?","code":null,"options":["Promise tổng reject. Tác vụ loadChart vẫn có thể chạy xong nếu ứng dụng không hủy nó.","Promise tổng chờ cả hai xong rồi trả mảng có hai trạng thái.","Promise tổng hủy loadChart ngay khi loadSummary reject.","Promise tổng resolve với riêng kết quả loadChart."],"answer":0,"steps":["Promise.all reject khi phát hiện một Promise đầu vào reject.","Nó không gửi tín hiệu hủy cho thao tác đang chạy. Nếu cần kết quả của cả hai, kể cả lỗi, có thể dùng Promise.allSettled."]},
+    {"title":"try/catch và Promise bị reject","context":"Ứng dụng bọc một hàm bất đồng bộ trong try/catch. Dòng nào được in theo đoạn mã?","code":"async function save() {\n  try {\n    return Promise.reject(new Error('offline'));\n  } catch {\n    console.log('trong save');\n  }\n}\nsave().catch(() => console.log('bên gọi'));","options":["Chỉ trong save","trong save rồi bên gọi","Không in gì","Chỉ bên gọi"],"answer":3,"steps":["Promise.reject tạo Promise bị reject. Phép return trong try kết thúc phần thân mà không chờ Promise.","Promise trả về của save nhận trạng thái reject, nên .catch ở bên gọi chạy. Thêm await trong try mới đưa lỗi vào catch tại đó."]},
+    {"title":"fetch trả về HTTP 404","context":"Server phản hồi hợp lệ với status 404. Sau khi nhận phản hồi, nhánh nào chạy?","code":"try {\n  const response = await fetch('/api/datasets/123');\n  console.log('HTTP', response.status, response.ok);\n} catch {\n  console.log('Lỗi mạng');\n}","options":["Lỗi mạng","HTTP 404 false","HTTP 404 true","Không in gì vì await chờ vô hạn"],"answer":1,"steps":["fetch hoàn thành với đối tượng Response khi đã nhận phản hồi HTTP 404.","response.ok chỉ đúng với status từ 200 đến 299. Mã gọi fetch cần kiểm tra status hoặc ok để xử lý lỗi từ API."]},
+    {"title":"map với callback async","context":"Bạn gửi ba yêu cầu lấy tên dataset. Biến labels chứa gì ngay sau lời gọi map?","code":"const ids = [1, 2, 3];\nasync function getName(id) { return 'Dataset ' + id; }\nconst labels = ids.map(async id => getName(id));","options":["Mảng ba Promise","Mảng ba chuỗi","Một AsyncIterator","Một Promise trả về mảng tên"],"answer":0,"steps":["map trả về một mảng chứa giá trị callback trả về.","Mỗi lần gọi hàm async trả một Promise. Dùng await Promise.all(labels) để nhận mảng tên theo thứ tự đầu vào."]},
+    {"title":"Sao chép cấu hình thí nghiệm","context":"Ứng dụng tạo bản sao để chỉnh k trước khi chạy lại. Console in kết quả nào?","code":"const saved = { clustering: { k: 3 } };\nconst draft = { ...saved };\ndraft.clustering.k = 5;\nconsole.log(saved.clustering.k);","options":["undefined","3","5","TypeError"],"answer":2,"steps":["Spread sao chép các thuộc tính ở tầng đầu.","Hai thuộc tính clustering vẫn trỏ đến cùng object. Khi draft.clustering.k đổi, saved đọc cùng giá trị 5. Sao chép clustering riêng để tách hai bản."]},
+    {"title":"Mất this khi truyền hàm xử lý","context":"Trong chế độ strict, điều gì xảy ra khi đoạn sau gọi nút xử lý đã tách khỏi object?","code":"'use strict';\nconst session = {\n  name: 'Mai',\n  label() { return this.name; },\n};\nconst handler = session.label;\nconsole.log(handler());","options":["In Mai","In undefined","In chuỗi rỗng","Ném TypeError"],"answer":3,"steps":["handler() là lời gọi hàm độc lập, không có session làm receiver.","Trong strict mode this là undefined. Truy cập this.name ném TypeError. Có thể giữ receiver bằng () => session.label() hoặc bind."]}
+  ] },
+  { title: "TypeScript", items: [
+    {"title":"Đọc kết quả JSON kiểu unknown","context":"API có thể trả về dữ liệu sai cấu trúc. Cách nào kiểm tra id an toàn trước khi gọi toUpperCase()?","code":"function parse(input: unknown) {\n  // Chỉ tiếp tục khi input có id là chuỗi.\n}","options":["Gọi input.id.toUpperCase() ngay.","Kiểm tra input là object khác null, có key id và typeof input.id === 'string'.","Dùng input!.id và tin rằng id là chuỗi.","Đổi bằng input as { id: string } rồi gọi luôn."],"answer":1,"steps":["unknown buộc kiểm tra trước khi truy cập thuộc tính.","Kiểm tra object, null và toán tử in thu hẹp kiểu của input. Kiểm tra typeof xác nhận thuộc tính thực sự là chuỗi lúc chạy."]},
+    {"title":"Thu hẹp kiểu phản hồi API","context":"TypeScript chấp nhận phép gán nào ở phần thân hàm?","code":"type Reply =\n  | { ok: true; data: number[] }\n  | { ok: false; message: string };\n\nfunction size(reply: Reply) {\n  if (reply.ok === false) {\n    // A\n  } else {\n    // B\n  }\n}","options":["A: const error = reply.data; B: const total = reply.message;","A và B đều có thể đọc reply.data.length;","A: const error = reply.message; B: const total = reply.data.length;","A và B đều chỉ được đọc reply.ok;"],"answer":2,"steps":["Thuộc tính ok là dấu phân biệt của union.","Ở A, reply có message. Ở B, reply có data. Thu hẹp kiểu thực hiện dựa trên điều kiện của luồng điều khiển."]},
+    {"title":"Phát hiện thiếu phương thức xử lý","context":"Bạn mở rộng Job thêm loại gmm nhưng quên thêm case vào switch. TypeScript báo gì?","code":"type Job = { kind: 'pca' } | { kind: 'kmeans' } | { kind: 'gmm' };\nfunction run(job: Job): string {\n  switch (job.kind) {\n    case 'pca': return 'Project';\n    case 'kmeans': return 'Cluster';\n    default: {\n      const exhaustive: never = job;\n      return exhaustive;\n    }\n  }\n}","options":["Hợp lệ vì default luôn trả về.","Hợp lệ vì gmm tự xử lý như kmeans.","Báo lỗi vì gán một chuỗi trong case 'pca'.","Báo lỗi tại phép gán job cho never."],"answer":3,"steps":["Hai case đầu xử lý pca và kmeans.","Trong default, job vẫn có thể là { kind: 'gmm' }, nên không gán được cho never. Mẫu này làm lộ case bị thiếu lúc kiểm tra kiểu."]},
+    {"title":"Bỏ qua hay cập nhật tên dataset","context":"Dự án bật strict và exactOptionalPropertyTypes. Phép gán nào báo lỗi với kiểu dưới đây?","code":"type Patch = { name?: string };","options":["const patch: Patch = { name: undefined };","const patch: Patch = {};","const patch: Patch = { name: 'New name' };","const patch: Patch = { name: '' };"],"answer":0,"steps":["name? cho phép thuộc tính vắng mặt.","Với exactOptionalPropertyTypes, thuộc tính có mặt phải chứa string. Muốn cho phép name: undefined cần khai báo thêm undefined ở kiểu giá trị."]},
+    {"title":"Thuộc tính thừa khi truyền cấu hình","context":"Dùng trình kiểm tra TypeScript chuẩn. Điều gì xảy ra ở hai lời gọi?","code":"function start(config: { k: number }) {}\nconst saved = { k: 3, label: 'Demo' };\n\nstart(saved);                    // (1)\nstart({ k: 3, label: 'Demo' });  // (2)","options":["Chỉ (2) báo lỗi.","Cả hai báo lỗi.","Chỉ (1) báo lỗi.","Cả hai hợp lệ."],"answer":0,"steps":["Kiểm tra kiểu cấu trúc cho phép biến saved có thuộc tính bổ sung nếu có k kiểu number.","Object literal truyền trực tiếp vào tham số bị kiểm tra thuộc tính thừa, nên label gây lỗi ở (2)."]},
+    {"title":"Suy luận kiểu khi chọn cột","context":"Kiểu TypeScript suy luận cho value là gì?","code":"function read<T, K extends keyof T>(row: T, key: K): T[K] {\n  return row[key];\n}\nconst value = read({ id: 'A1', score: 8 }, 'score');","options":["string | number","'score'","number","unknown"],"answer":2,"steps":["T được suy luận là object có id kiểu string và score kiểu number.","K được suy luận từ đối số 'score'. T[K] lấy kiểu của trường score, nên value có kiểu number."]},
+    {"title":"Type assertion không chuyển dữ liệu","context":"Nếu đoạn TypeScript sau đã được biên dịch thành JavaScript và chạy, kết quả là gì?","code":"const serverValue: unknown = '12';\nconst count = serverValue as number;\nconsole.log(count + 1);","options":["In số 13","In chuỗi '121'","In NaN","Ném TypeError ngay tại as"],"answer":1,"steps":["as number chỉ tác động lên cách TypeScript kiểm tra kiểu. Câu lệnh ép kiểu bị xóa khi biên dịch.","Giá trị thật vẫn là chuỗi '12'. Phép + với 1 nối chuỗi thành '121'."]},
+    {"title":"Kiểu trả về của hàm async","context":"Trong cấu hình strict, TypeScript suy luận kiểu của result là gì?","code":"async function getFile(id: string) {\n  if (id === '') return null;\n  return { id, filename: 'example.csv' };\n}\nconst result = getFile('x');","options":["{ id: string; filename: string }","Promise<{ id: string; filename: string }> | null","{ id: string; filename: string } | null","Promise<{ id: string; filename: string } | null>"],"answer":3,"steps":["Hàm có hai giá trị sẽ trả về sau khi hoàn thành là object và null.","Vì hàm là async nên result luôn là Promise. await result mới cho giá trị object hoặc null."]},
+    {"title":"Kết quả tìm dataset có thể trống","context":"Danh sách rows đang rỗng. Trong TypeScript strict, dấu ! có tác dụng gì ở đây?","code":"const rows: { id: string; name: string }[] = [];\nconst item = rows.find(row => row.id === 'A1')!;\nconsole.log(item.name);","options":["Biến undefined thành object mặc định.","Khi find không thấy, item.name trả chuỗi rỗng.","Bỏ undefined ở bước kiểm tra kiểu. Khi chạy, item vẫn là undefined nên item.name ném lỗi.","Khi chạy, dấu ! tự tìm lại dataset."],"answer":2,"steps":["find có thể trả undefined. Non-null assertion yêu cầu bộ kiểm tra kiểu giả định item có giá trị.","Dấu ! bị xóa ở JavaScript. Với mảng rỗng, item.name vẫn ném TypeError."]},
+    {"title":"Record bắt buộc đủ các thuật toán","context":"Bạn thêm UMAP vào lựa chọn nhưng quên thêm nhãn. Kiểu nào khiến TypeScript báo lỗi ngay tại bảng labels?","code":"type Method = 'PCA' | 'K-Means' | 'UMAP';\nconst labels = {\n  PCA: 'Giảm chiều',\n  'K-Means': 'Phân cụm',\n};","options":["Khai báo labels: object.","Khai báo labels: Record<string, string>.","Thêm as const vào object labels.","Khai báo labels: Record<Method, string>."],"answer":3,"steps":["Record<Method, string> yêu cầu mỗi thành viên của Method có một thuộc tính kiểu string.","labels đang thiếu UMAP nên TypeScript chỉ ra ngay. Record<string, string> không liệt kê ba tên bắt buộc."]},
+    {"title":"Readonly ở tầng ngoài của cấu hình","context":"Theo đúng kiểu bên dưới, thao tác nào TypeScript vẫn cho phép?","code":"type Config = Readonly<{\n  method: string;\n  params: { k: number };\n}>;\nconst config: Config = { method: 'K-Means', params: { k: 3 } };","options":["config.params.k = 5;","config.method = 'PCA';","config.params = { k: 5 };","delete config.method;"],"answer":0,"steps":["Readonly<T> đánh dấu các thuộc tính ở tầng ngoài là readonly.","config.params không được gán lại, nhưng params.k vẫn là thuộc tính có thể ghi trong object lồng."]},
+    {"title":"Ánh xạ union sang hàm xử lý","context":"Trong strict, cần sửa dòng nào để mỗi nhánh chỉ nhận đúng kiểu payload?","code":"type Job =\n  | { kind: 'upload'; file: File }\n  | { kind: 'download'; id: string };\n\nfunction handle(job: Job) {\n  return job.kind === 'upload'\n    ? send(job.id)\n    : open(job.file);\n}\n// send nhận File, open nhận string ID.","options":["Giữ nguyên vì union có cả id và file.","Đổi thành send(job.file) ở nhánh upload và open(job.id) ở nhánh download.","Gọi send(job) và open(job) để tránh thu hẹp.","Thêm dấu ! sau job.id và job.file để TypeScript tự đổi kiểu."],"answer":1,"steps":["Điều kiện job.kind === 'upload' thu hẹp job về nhánh có file.","Nhánh còn lại có id. Non-null assertion không bổ sung những thuộc tính không tồn tại trên từng thành viên."]}
+  ] },
+  { title: "Luồng ứng dụng", items: [
+    {"title":"Mở Workspace khi tải lại trang","context":"Sau khi tải lại trang, cookie phiên có thể vẫn tồn tại nhưng state của React đã khởi tạo lại. Luồng nào tránh đưa người dùng vào Workspace trước khi biết trạng thái phiên?","code":null,"options":["Hook gọi API /auth/me. Backend kiểm tra phiên, frontend cập nhật state và điều hướng dựa theo phản hồi.","Khôi phục tên từ bộ nhớ trình duyệt rồi bỏ qua backend.","Buộc đăng nhập lại Google trước mọi lần tải trang.","Component mở Workspace ngay nếu localStorage có email."],"answer":0,"steps":["Hook giữ trạng thái chờ trong khi gọi API kiểm tra phiên.","Backend xác thực cookie và trả trạng thái. Hook cập nhật state, từ đó Component quyết định hiển thị trang đăng nhập hay Workspace."]},
+    {"title":"Đường đi của nút Continue with Google","context":"Trong mô hình OAuth mà backend trao đổi authorization code, thứ tự nào đúng?","code":null,"options":["Frontend đưa Client Secret lên Google → Google lưu phiên trực tiếp vào MongoDB.","Frontend gọi callback trước → backend tạo phiên → Google kiểm tra phiên lúc sau.","Trình duyệt mở endpoint bắt đầu → backend chuyển sang Google → Google chuyển về callback → backend xác minh và tạo phiên → frontend kiểm tra phiên.","Frontend tạo cookie trước → gửi mật khẩu Google về backend qua JSON."],"answer":2,"steps":["Nút đăng nhập điều hướng trình duyệt đến endpoint bắt đầu. Backend chuẩn bị giao dịch OAuth rồi redirect sang Google.","Google đưa trình duyệt về callback kèm code. Backend kiểm tra yêu cầu và trao đổi code trước khi tạo phiên ứng dụng.","Frontend kiểm tra phiên ứng dụng để mở Workspace. Client Secret thuộc cấu hình backend."]},
+    {"title":"Tải CSV bằng FormData","context":"Frontend có đối tượng File từ input, còn route backend dùng middleware đọc multipart. Cách gửi phù hợp là gì?","code":null,"options":["JSON.stringify(file) rồi gửi Content-Type: application/json.","Thêm File vào FormData với tên trường backend mong đợi, truyền trực tiếp vào fetch để trình duyệt tạo Content-Type kèm boundary.","Tự đặt Content-Type: multipart/form-data mà bỏ boundary.","Gửi object URL blob: đã tạo ở trình duyệt thay cho nội dung tệp."],"answer":1,"steps":["File được đưa vào FormData dưới tên trường mà middleware cấu hình, chẳng hạn file.","Trình duyệt tự tạo nội dung multipart và header với boundary khớp nhau. Backend mới tách được phần chứa tệp."]},
+    {"title":"Tải CSV riêng của người khác","context":"Mai đăng nhập đúng nhưng yêu cầu ID dataset của Nam. API quy định trả 404 với tài nguyên riêng không thuộc phiên hiện tại. Đoạn nào đáp ứng đầy đủ yêu cầu?","code":null,"options":["Ẩn nút tải ở giao diện rồi để endpoint đọc tệp theo ID.","Repository mở stream trước. Client kiểm tra quyền sau khi tải xong.","Controller nhận ownerId từ query string rồi dùng ownerId đó để tải.","Repository tìm theo ID, ownerId của phiên và trạng thái dataset còn hiệu lực. Nếu không khớp, API trả 404 và không mở stream."],"answer":3,"steps":["Backend lấy danh tính từ phiên đã xác thực, không dùng ownerId do client tự khai báo.","Điều kiện sở hữu đi cùng truy vấn tìm dataset. Không có bản ghi phù hợp thì dừng trước khi đọc tệp và trả 404 theo quy ước của đề."]},
+    {"title":"Từ PCA đến K-Means trên biểu đồ","context":"Giả sử hệ thống gửi yêu cầu PCA lên backend, rồi chạy K-Means bằng Web Worker trên tọa độ PCA. Giao diện cập nhật đúng theo thứ tự nào?","code":null,"options":["Render điểm trước → chạy K-Means trên các pixel → gọi PCA khi người dùng kéo biểu đồ.","Worker nhận nhãn thật của dataset rồi dùng chúng để tạo PCA.","Chụp cấu hình lần chạy → nhận tọa độ PCA → Worker phân cụm → ghép nhãn với điểm theo chỉ số dòng → cập nhật biểu đồ và chỉ số.","Chạy PCA và K-Means độc lập trên hai ma trận bất kỳ rồi ghép theo kích thước mảng."],"answer":2,"steps":["PCA tạo tọa độ giảm chiều cho các bản ghi đã chọn.","Worker chạy K-Means trên các tọa độ đó và trả mã cụm. Frontend dùng định danh hoặc chỉ số dòng ổn định để giữ đúng tương ứng.","Khi kết quả hoàn tất, state thay đổi và Component vẽ lại theo kết quả vừa chạy."]},
+    {"title":"Dừng request sai định dạng trước nghiệp vụ","context":"Route phân tích yêu cầu body chứa ma trận toàn số. Request có phiên hợp lệ nhưng body chứa chuỗi ở một ô. Với chính sách trả 400 cho dữ liệu sai, luồng nào phù hợp?","code":null,"options":["Xác thực phiên → kiểm tra body → trả 400 khi sai → không gọi thuật toán.","Phân tích trước → lưu kết quả → đổi status thành 400 nếu có chuỗi.","Guard biến chuỗi thành số bất kỳ rồi controller luôn trả 200.","Frontend đã kiểm tra nên backend có thể bỏ qua dữ liệu đầu vào."],"answer":0,"steps":["Phiên hợp lệ chỉ xác minh quyền truy cập.","Sau đó lớp validation kiểm tra cấu trúc và giá trị. Dừng tại lỗi 400 trước khi Service chạy thuật toán hoặc lưu kết quả."]},
+    {"title":"API lỗi nhưng HTTP client đi nhầm nhánh","context":"Server trả HTTP 422 kèm JSON mô tả CSV không hợp lệ. Hàm dùng fetch đã parse JSON rồi trả nguyên body, nên Hook hiển thị Thành công. Sửa tập trung ở đâu?","code":null,"options":["Thêm setTimeout để chờ dữ liệu đúng.","Buộc server trả 200 rồi giữ nguyên cách Hook suy luận.","Để Component biết lỗi bằng cách kiểm tra màu file input.","HTTP client kiểm tra status hoặc response.ok, lấy thông tin lỗi phù hợp và trả về nhánh thất bại để Hook hiển thị thông báo."],"answer":3,"steps":["fetch có thể resolve khi status là 422, nên nhận được JSON chưa chứng minh thành công.","HTTP client phân biệt nhánh HTTP lỗi, rồi Hook lưu error state. Component hiển thị lỗi dựa trên state đó."]},
+    {"title":"Hai lần chọn dataset trả kết quả ngược thứ tự","context":"Người dùng chọn A rồi lập tức chọn B. B về trước, A về sau. Yêu cầu nghiệp vụ là luôn hiển thị lựa chọn mới nhất. Cách nào phù hợp?","code":null,"options":["Luôn hiển thị phản hồi đến sau cùng.","Gắn mã cho từng lần tải. Chỉ cập nhật state nếu mã phản hồi khớp với lần chọn hiện tại.","Chỉ so sánh kích thước hai dataset.","Dùng Promise.all rồi luôn lấy phần tử đầu tiên."],"answer":1,"steps":["Thứ tự phản hồi mạng có thể khác thứ tự thao tác.","Mã hoặc phiên bản yêu cầu gắn với lần chọn hiện tại giúp bỏ kết quả A khi B đã thay thế. Có thể hủy yêu cầu cũ để giảm công việc thừa."]},
+    {"title":"Rời màn hình khi đang tải dữ liệu","context":"Hook dùng useEffect để fetch mỗi lần datasetId đổi. Cách nào quản lý yêu cầu khi id thay đổi hoặc component bị tháo?","code":null,"options":["Chỉ đổi nhãn nút thành Loading.","Dùng một AbortController đã abort cho mọi lần tải.","Đặt dependency rỗng và để tất cả yêu cầu chạy mãi.","Tạo AbortController mới trong mỗi lần effect, gửi signal cho fetch và abort trong cleanup. Bỏ qua lỗi do hủy."],"answer":3,"steps":["Mỗi lượt effect có signal riêng, gắn với đúng datasetId.","React chạy cleanup của lượt cũ khi id đổi hoặc component unmount. Abort dừng fetch cũ nếu nó còn chạy, và lỗi hủy không cần hiển thị như lỗi mạng."]},
+    {"title":"Xóa dataset theo cơ chế xóa mềm","context":"API thiết kế xóa mềm và việc dọn tệp vật lý chạy bằng tác vụ riêng. Sau khi API xác nhận thành công, điều gì nên xảy ra?","code":null,"options":["Backend đánh dấu đã xóa và loại khỏi truy vấn đang hoạt động. Frontend cập nhật kho. Tệp gốc được dọn theo lịch bảo trì.","Frontend tự đặt deletedAt cho dữ liệu máy chủ trước khi người dùng xác nhận.","Dataset vẫn xuất hiện trong kho cho đến khi tệp bị dọn.","Tệp đã bị xóa khỏi mọi nơi ngay khi người dùng bấm Delete."],"answer":0,"steps":["Backend kiểm tra quyền và cập nhật trạng thái xóa để dataset hết khả dụng qua đường dẫn thông thường.","Frontend đồng bộ danh sách sau thành công. Xóa vật lý là bước bảo trì riêng theo thiết kế của đề."]},
+    {"title":"Lưu thí nghiệm sau khi đổi k","context":"K-Means đã chạy với k = 3. Người dùng vừa chỉnh k thành 5 nhưng chưa chạy lại. Khi bấm Save experiment, kết quả đang hiển thị nên lưu cùng cấu hình nào?","code":null,"options":["k = 5 để lịch sử luôn phản ánh nút điều khiển hiện tại.","Lưu cả hai k như thể đã chạy hai lần.","k = 3 từ bản chụp cấu hình của lần chạy tạo ra kết quả đang hiển thị.","Chỉ lưu tên thuật toán và tự đoán k khi mở lại."],"answer":2,"steps":["Kết quả hiện tại được tạo bởi k = 3.","Tách cấu hình đã chạy khỏi cấu hình đang chỉnh giúp số cụm và chỉ số trong lịch sử nhất quán. k = 5 có hiệu lực khi người dùng chạy lại thành công."]},
+    {"title":"Đăng xuất khỏi phiên ứng dụng","context":"Người dùng đã xác nhận Sign out. Website dùng cookie phiên HttpOnly và lưu phiên tại backend. Luồng nào bảo đảm kết thúc phiên ứng dụng sau khi request thành công?","code":null,"options":["Chỉ điều hướng Welcome và giữ nguyên phiên.","Gọi API logout → backend thu hồi phiên và gửi lệnh xóa cookie → frontend xóa state đăng nhập và hiển thị Welcome.","JavaScript ở trình duyệt trực tiếp đọc và xóa cookie HttpOnly.","Đóng tab để tự thu hồi phiên trong database."],"answer":1,"steps":["Trình duyệt gửi cookie kèm request logout. Backend thu hồi bản ghi phiên và gửi Set-Cookie để làm hết hạn cookie.","Frontend nhận phản hồi thành công rồi cập nhật state và điều hướng. Phiên Google do Google quản lý riêng."]}
+  ] },
+  { title: "Tình huống tổng hợp", items: [
+    {"title":"Lỗi tải dữ liệu và khối finally","context":"Hook muốn tắt Loading dù tải thành công hay thất bại. Đoạn mã hiện tại in gì và nhận trạng thái nào?","code":"async function load() {\n  try {\n    await Promise.reject(new Error('Timeout'));\n    return 'success';\n  } catch {\n    return 'error';\n  } finally {\n    console.log('Tắt Loading');\n    return 'done';\n  }\n}\nload().then(console.log);","options":["In Tắt Loading rồi in done.","In Tắt Loading rồi in error.","In error rồi in Tắt Loading.","Chỉ in Tắt Loading vì Promise vẫn reject."],"answer":0,"steps":["await gặp Promise bị reject nên chuyển sang catch. Nhánh này chuẩn bị trả về 'error'.","finally chạy trước khi hàm hoàn tất. Lệnh return 'done' trong finally thay thế kết quả từ catch.","Để giữ kết quả gốc, chỉ tắt Loading trong finally và bỏ return ở đó."]},
+    {"title":"CSV có ô trống và giá trị 0","context":"Ở bước tiền xử lý, nhóm chuyển cột score thành số. Console in gì và vì sao kết quả cần được rà lại?","code":"const values = ['', '0', '  ', '5', 'abc'];\nconst scores = values.map(value => Number(value))\n  .filter(value => Number.isFinite(value));\nconsole.log(scores);","options":["[0, 5] vì hai ô trống tự biến mất.","[5] vì filter loại mọi giá trị falsy.","[0, 0, 0, 5] vì chuỗi trống và chuỗi toàn dấu cách cũng thành 0.","[NaN, 0, NaN, 5, NaN] vì filter chỉ kiểm tra kiểu."],"answer":2,"steps":["Number chuyển '' và '  ' thành 0, chuyển '0' thành 0 và 'abc' thành NaN.","Number.isFinite loại NaN nhưng giữ cả ba giá trị 0. Cần nhận diện ô trống trước khi chuyển đổi nếu 0 và dữ liệu thiếu có ý nghĩa khác nhau."]},
+    {"title":"Khóa trùng trong dữ liệu CSV","context":"Bảng lưu điểm theo id trong Map. CSV lại có hai dòng cùng id. Hai dòng console in gì?","code":"const rows = [\n  { id: 'X', score: 2 },\n  { id: 'Y', score: 4 },\n  { id: 'X', score: 8 },\n];\nconst byId = new Map(rows.map(row => [row.id, row.score]));\nconsole.log(byId.size);\nconsole.log(byId.get('X'));","options":["3 rồi 2","2 rồi 8","2 rồi 2","3 rồi [2, 8]"],"answer":1,"steps":["Map chỉ giữ một giá trị cho mỗi khóa. Lượt cuối ghi lại giá trị 8 vào khóa X.","Hai khóa còn lại là X và Y. Nếu cần hiển thị mọi dòng, dùng định danh nội bộ duy nhất hoặc lưu một danh sách theo mỗi id."]},
+    {"title":"Ghép tên dataset với yêu cầu song song","context":"getName('A') hoàn thành sau getName('B'), cả hai đều thành công. Thứ tự tên trong biến names là gì?","code":"const ids = ['A', 'B'];\nconst names = await Promise.all(ids.map(id => getName(id)));\n// getName('A') trả 'Dataset A', getName('B') trả 'Dataset B'","options":["['Dataset B', 'Dataset A']","['Dataset B']","Không xác định, tùy lần chạy.","['Dataset A', 'Dataset B']"],"answer":3,"steps":["map tạo hai Promise theo thứ tự A, B. Chúng có thể hoàn thành theo thứ tự B, A.","Khi tất cả thành công, Promise.all trả các giá trị theo thứ tự Promise được đưa vào mảng. Có thể ghép names[i] với ids[i]."]},
+    {"title":"Kiểm tra cấu hình bằng satisfies","context":"TypeScript suy luận typeof raw.method là kiểu nào trong đoạn mã sau?","code":"type Settings = { method: 'PCA' | 'UMAP'; dimensions: number };\nconst raw = { method: 'PCA', dimensions: 3 } satisfies Settings;\ntype Method = typeof raw.method;","options":["'PCA' | 'UMAP'","string","'PCA'","never"],"answer":2,"steps":["satisfies kiểm tra biểu thức có tương thích với Settings.","Ở đây raw.method vẫn giữ kiểu literal 'PCA'. Nếu nhầm tên phương pháp, bộ kiểm tra kiểu sẽ phát hiện ở cấu hình."]},
+    {"title":"Partial và cấu hình lồng nhau","context":"Nhóm muốn chỉ cập nhật k. Đoạn mã dưới đây có qua kiểm tra kiểu không?","code":"type Settings = {\n  name: string;\n  params: { k: number; seed: number };\n};\nconst patch: Partial<Settings> = { params: { k: 5 } };","options":["Báo lỗi vì khi params có mặt, seed vẫn bắt buộc.","Hợp lệ vì Partial tự làm mọi cấp tùy chọn.","Báo lỗi vì name luôn bắt buộc.","Hợp lệ vì seed mặc định bằng 0."],"answer":0,"steps":["Partial chỉ làm name và params ở tầng ngoài thành thuộc tính tùy chọn.","Khi có params, giá trị vẫn phải thỏa kiểu { k: number; seed: number }. Có thể định nghĩa riêng kiểu cập nhật nếu muốn từng trường bên trong là tùy chọn."]},
+    {"title":"Lấy tọa độ đầu tiên từ kết quả","context":"Dự án bật strict và noUncheckedIndexedAccess. Vì sao tsc báo lỗi ở lệnh return?","code":"function firstCoordinate(points: number[][]): number {\n  return points[0][0];\n}","options":["Mảng hai chiều chỉ hỗ trợ truy cập bằng .at().","Cả hàng đầu lẫn tọa độ đầu đều có thể là undefined, cần xử lý mảng rỗng hoặc hàng rỗng.","Chỉ số 0 luôn trỏ đến phần tử cuối.","Lỗi do kiểu number[][] yêu cầu tất cả mảng con có độ dài cố định."],"answer":1,"steps":["points[0] có thể không tồn tại nếu không có điểm nào. Ngay cả khi có hàng đầu, hàng đó vẫn có thể rỗng.","Có thể trả number | undefined với points[0]?.[0], hoặc kiểm tra và báo lỗi trước khi trả number."]},
+    {"title":"Thu hẹp kiểu danh sách kết quả","context":"Điểm hợp lệ có thể bằng 0. Hàm filter nào vừa giữ 0, vừa cho TypeScript biết scores là number[] trong cấu hình strict?","code":"const raw: (number | null)[] = [0, null, 0.8];","options":["const scores = raw.filter(Boolean);","const scores = raw.filter(score => score);","const scores = raw.filter(score => score === null);","const scores = raw.filter((score): score is number => score !== null);"],"answer":3,"steps":["Điều kiện score !== null chỉ loại null nên giữ 0 và 0.8.","Vị từ kiểu score is number cho TypeScript biết các phần tử còn lại là number. Lọc theo truthiness sẽ bỏ nhầm 0."]},
+    {"title":"Xóa thành công với HTTP 204","context":"Endpoint DELETE được thiết kế trả 204 không có body. HTTP client hiện dùng await response.json() cho mọi phản hồi. Cách sửa nào phù hợp?","code":null,"options":["Xử lý riêng 204 là thành công không có dữ liệu, rồi cho Hook cập nhật danh sách.","Giữ nguyên vì response.json() sẽ cho object rỗng khi body trống.","Luôn đổi 204 thành lỗi vì không có JSON.","Chèn một dấu cách vào body để JSON hợp lệ."],"answer":0,"steps":["204 báo thao tác thành công và không có nội dung phản hồi.","Phân tích body rỗng bằng response.json() sẽ thất bại. Xử lý 204 trước bước đọc JSON để Hook nhận thành công."]},
+    {"title":"Hai lần lưu cùng một thí nghiệm","context":"Trình duyệt gửi lại POST sau khi timeout, nhưng lần gửi trước thực ra đã lưu thành công. Yêu cầu là cùng một thao tác chỉ tạo một bản ghi, kể cả khi hai request đến đồng thời.","code":null,"options":["Chỉ khóa nút Save trên giao diện.","Chỉ so sánh tên thí nghiệm ở frontend.","Gửi lại cùng khóa thao tác. Backend dùng ràng buộc duy nhất theo người dùng và khóa để ghi hoặc trả kết quả đã lưu.","Tăng timeout và tạo khóa mới cho mỗi lần thử lại."],"answer":2,"steps":["Timeout ở máy khách không cho biết máy chủ đã ghi xong hay chưa.","Cùng một thao tác dùng lại một khóa. Ràng buộc duy nhất ở nơi lưu xử lý cả trường hợp hai request đến cùng lúc.","Khi phát hiện khóa đã được dùng, backend trả kết quả của thao tác tương ứng thay vì tạo hai bản ghi."]},
+    {"title":"Cache dùng nhầm kết quả PCA","context":"Cache lưu tọa độ PCA chỉ theo datasetId. Dataset không đổi nhưng người dùng đổi cột phân tích và kiểu chuẩn hóa. Cách sửa nào phản ánh đúng luồng?","code":null,"options":["Dùng khóa gồm phiên bản dữ liệu, các cột theo thứ tự và cấu hình đầu vào thực sự ảnh hưởng đến PCA.","Giữ khóa cũ vì cùng datasetId thì tọa độ luôn giống nhau.","Chỉ thêm màu hiển thị vào khóa.","Bỏ qua thay đổi cột nếu số cột không đổi."],"answer":0,"steps":["Tọa độ PCA phụ thuộc ma trận đầu vào sau tiền xử lý.","Chọn cột và chuẩn hóa thay đổi ma trận dù datasetId giống nhau. Khóa cache cần phân biệt các đầu vào hiệu lực, kể cả phiên bản dữ liệu."]},
+    {"title":"Tải nguyên tệp CSV thay vì dựng lại","context":"Người dùng cần tải đúng nội dung đã upload, gồm dấu xuống dòng và chữ có dấu. API trả CSV nguyên gốc khi thành công, JSON khi thất bại. Frontend xử lý thế nào?","code":null,"options":["Gọi response.json() rồi ghép CSV từ dữ liệu mẫu đang hiển thị.","Chỉ cần lấy tệp theo tên đang hiện trên giao diện.","Ghép lại hàng và cột đã lọc, rồi dùng tên tệp gốc.","Kiểm tra status, lấy response.blob() khi thành công, tạo URL tạm để tải rồi thu hồi URL sau khi đã khởi phát tải."],"answer":3,"steps":["Kiểm tra status giúp phân biệt tệp CSV với phản hồi lỗi.","Đọc bằng blob giữ các byte thực tế mà server gửi. Trình duyệt có thể tải blob qua URL tạm rồi thu hồi URL khi đã dùng xong."]},
+    {"title":"API yêu cầu chờ trước khi thử lại","context":"API trả HTTP 429 kèm Retry-After: 10. Website muốn giúp người dùng thử lại mà không dồn thêm request. Luồng nào phù hợp?","code":null,"options":["Gọi lại ngay trong vòng lặp cho đến khi status đổi.","Hiển thị giới hạn tạm thời và đợi ít nhất 10 giây trước khi thử lại.","Coi thao tác là thành công rồi cập nhật UI.","Gửi song song nhiều request để tìm một cái thành công."],"answer":1,"steps":["429 báo đã chạm giới hạn của dịch vụ. Trong ví dụ, Retry-After dạng số yêu cầu chờ 10 giây.","Frontend có thể tạm khóa nút thử lại hoặc báo thời điểm thử lại. Gửi lại ngay làm tăng tải và có thể tiếp tục nhận 429."]},
+    {"title":"Lỗi lưu thí nghiệm đi qua các lớp","context":"Repository ném lỗi kết nối. Trong Express, controller dùng try/catch và dự án có middleware xử lý lỗi tập trung. Luồng nào giữ hợp đồng phản hồi?","code":null,"options":["Repository tự lấy res và luôn gửi HTTP 200.","Controller nuốt lỗi để request tự kết thúc.","Controller chuyển lỗi bằng next(error). Middleware ghi chi tiết cần thiết vào log và gửi phản hồi lỗi theo hợp đồng. Hook hiển thị trạng thái thất bại.","Hook truy cập database trực tiếp để xác thực lỗi."],"answer":2,"steps":["Repository báo thất bại lên Service rồi đến Controller. Controller chuyển lỗi sang middleware xử lý lỗi.","Middleware chọn status phù hợp và tạo JSON có cấu trúc trước khi gửi. HTTP client nhận nhánh lỗi, Hook cập nhật state cho Component."]}
+  ] }
+];
+
+const letters = 'ABCD';
+const questions = topics.flatMap(topic => topic.items.map(item => ({ ...item, topic: topic.title })));
+const byId = id => document.getElementById(id);
+const storageKey = 'quiz-js-ts-final-50-v1';
+const legacyStorageKey = 'quiz-js-ts-final-36-v1';
+const legacyTotal = 36;
+const total = questions.length;
+const fresh = () => ({
+  current: 0, choices: Array(total).fill(null),
+  submitted: false, startedAt: null, finishedAt: null,
+});
+
+function restore() {
+  try {
+    const current = localStorage.getItem(storageKey);
+    const saved = JSON.parse(current ?? localStorage.getItem(legacyStorageKey) ?? 'null');
+    const expected = current === null ? legacyTotal : total;
+    if (saved && Number.isInteger(saved.current) && saved.current >= 0 && saved.current < expected &&
+        Array.isArray(saved.choices) && saved.choices.length === expected &&
+        saved.choices.every(x => x === null || (Number.isInteger(x) && x >= 0 && x < letters.length)) &&
+        typeof saved.submitted === 'boolean' && Number.isFinite(saved.startedAt) &&
+        (!saved.submitted || Number.isFinite(saved.finishedAt))) {
+      if (expected === total) return saved;
+      return {
+        ...fresh(),
+        current: saved.submitted ? legacyTotal : saved.current,
+        startedAt: saved.submitted ? Date.now() : saved.startedAt,
+        choices: [...saved.choices, ...Array(total - legacyTotal).fill(null)],
+      };
+    }
+  } catch { /* Trình duyệt vẫn làm bài được khi chặn lưu tiến độ. */ }
+  return fresh();
+}
+
+let state = restore();
+let view = state.submitted ? 'result' : state.startedAt !== null ? 'quiz' : 'setup';
+let confirmAction = null;
+
+function save() {
+  try {
+    if (state.startedAt !== null) localStorage.setItem(storageKey, JSON.stringify(state));
+    else localStorage.removeItem(storageKey);
+    localStorage.removeItem(legacyStorageKey);
+  } catch { /* Giữ tiến độ trong tab đang mở. */ }
+}
+
+function make(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function show(target, focus = true) {
+  view = target;
+  for (const id of ['setup', 'quiz', 'result']) byId(id).hidden = id !== view;
+  byId('reset').hidden = state.startedAt === null;
+  if (view === 'quiz') renderQuestion();
+  if (view === 'result') renderResult();
+  if (focus) {
+    window.scrollTo(0, 0);
+    byId(view === 'quiz' ? 'question-title' : view + '-title').focus({ preventScroll: true });
+  }
+}
+
+function jump(index) {
+  if (index < 0 || index >= total) return;
+  state.current = index;
+  save();
+  show('quiz');
+}
+
+function start() {
+  state = { ...fresh(), startedAt: Date.now() };
+  save();
+  show('quiz');
+}
+
+function ask(title, content, confirmText, callback) {
+  const dialog = byId('confirm');
+  byId('dialog-title').textContent = title;
+  byId('dialog-copy').textContent = content;
+  byId('accept').textContent = confirmText;
+  dialog.returnValue = '';
+  confirmAction = callback;
+  dialog.showModal();
+}
+
+byId('confirm').addEventListener('close', () => {
+  const action = confirmAction;
+  confirmAction = null;
+  if (byId('confirm').returnValue === 'confirm') action?.();
+});
+
+function reset() {
+  state = fresh();
+  save();
+  show('setup');
+}
+
+function submit() {
+  const empty = state.choices.filter(x => x === null).length;
+  const note = empty
+    ? 'Bạn còn ' + empty + ' câu chưa chọn đáp án. Các câu đó sẽ tính là 0 điểm.'
+    : 'Bạn đã trả lời đủ ' + total + ' câu. Nộp bài để xem điểm tổng và kết quả theo chủ đề.';
+  ask('Nộp bài?', note, 'Nộp bài', () => {
+    state.submitted = true;
+    state.finishedAt = Date.now();
+    save();
+    show('result');
+  });
+}
+
+function refreshNav() {
+  const answered = state.choices.filter(x => x !== null).length;
+  byId('progress').max = total;
+  byId('progress').value = answered;
+  byId('progress-label').textContent = answered + '/' + total + ' câu đã chọn';
+  questions.forEach((item, index) => {
+    const button = byId('question-index-' + index);
+    const choice = state.choices[index];
+    const label = choice === null ? state.submitted ? 'bỏ trống' : 'chưa chọn' : choice === item.answer ? 'đúng' : 'sai';
+    button.dataset.state = choice === null ? 'empty' : choice === item.answer ? 'correct' : 'wrong';
+    button.setAttribute('aria-label', 'Câu ' + (index + 1) + ', ' + label);
+    if (index === state.current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function renderQuestion() {
+  const index = state.current;
+  const item = questions[index];
+  const choice = state.choices[index];
+  const graded = state.submitted || choice !== null;
+  const isLast = index === total - 1;
+  byId('question-topic').textContent = item.topic;
+  byId('question-number').textContent = 'Câu ' + (index + 1) + ' / ' + total;
+  byId('question-title').textContent = item.title;
+  byId('question-context').textContent = item.context;
+  byId('code-block').hidden = !item.code;
+  byId('code-block').scrollLeft = 0;
+  byId('question-code').textContent = item.code ?? '';
+  byId('options').replaceChildren(...item.options.map((option, optionIndex) => {
+    const button = make('button', undefined, 'option');
+    const letter = letters[optionIndex];
+    button.type = 'button';
+    button.disabled = graded;
+    button.addEventListener('click', () => {
+      if (state.submitted || state.choices[index] !== null) return;
+      state.choices[index] = optionIndex;
+      save();
+      renderQuestion();
+      byId('answer-title').focus();
+    });
+    button.append(make('span', letter, 'letter'), make('span', option));
+    if (graded && (optionIndex === item.answer || choice === optionIndex)) {
+      button.dataset.result = optionIndex === item.answer ? 'correct' : 'wrong';
+      const status = optionIndex === item.answer ? 'Đáp án đúng' : 'Bạn đã chọn';
+      button.setAttribute('aria-label', letter + '. ' + option + ' · ' + status);
+    }
+    return button;
+  }));
+  byId('feedback').hidden = !graded;
+  if (graded) {
+    byId('feedback').dataset.result = choice === item.answer ? 'correct' : 'wrong';
+    const title = choice === item.answer ? 'Chính xác' : choice === null ? 'Câu bỏ trống' : 'Chưa đúng';
+    byId('answer-title').textContent = title + ' · Đáp án ' + letters[item.answer];
+    byId('explanation').replaceChildren(...item.steps.map(step => make('li', step)));
+  }
+  byId('mode-label').textContent = state.submitted ? 'Xem lại' : 'Ôn tập';
+  byId('previous').disabled = index === 0;
+  byId('next').hidden = state.submitted && isLast;
+  byId('next').textContent = isLast ? 'Nộp bài' : 'Câu tiếp';
+  byId('finish').hidden = state.submitted;
+  byId('back-summary').hidden = !state.submitted;
+  refreshNav();
+}
+
+function renderResult() {
+  const scored = questions.map((item, index) => state.choices[index] === item.answer);
+  const right = scored.filter(Boolean).length;
+  const blank = state.choices.filter(x => x === null).length;
+  const elapsed = Math.max(0, Math.round((state.finishedAt - state.startedAt) / 1000));
+  const time = Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0');
+  byId('metrics').replaceChildren(...[
+    [right + '/' + total, 'Câu đúng'],
+    [(right * 10 / total).toFixed(2).replace('.', ',') + '/10', 'Điểm quy đổi'],
+    [time, 'Thời gian (phút:giây)'],
+  ].map(([value, label]) => {
+    const metric = make('div', undefined, 'metric');
+    metric.append(make('strong', value), make('span', label));
+    return metric;
+  }));
+  byId('results-by-topic').replaceChildren(...topics.map(topic => {
+    const correct = questions.filter((item, index) => item.topic === topic.title && scored[index]).length;
+    const row = make('tr');
+    row.append(make('td', topic.title), make('td', correct + '/' + topic.items.length));
+    return row;
+  }));
+  byId('review-title').textContent = (total - right - blank) + ' câu sai · ' + blank + ' câu bỏ trống';
+  const mistakes = questions.flatMap((item, index) => {
+    if (scored[index]) return [];
+    const status = state.choices[index] === null ? 'Bỏ trống' : 'Sai';
+    const button = make('button', 'Câu ' + (index + 1) + ' · ' + status + ' · ' + item.title, 'secondary');
+    button.type = 'button';
+    button.addEventListener('click', () => jump(index));
+    const row = make('li');
+    row.append(button);
+    return [row];
+  });
+  byId('mistakes').replaceChildren(...mistakes);
+}
+
+let first = 0;
+for (const topic of topics) {
+  const heading = make('p', topic.title, 'grid-title');
+  const group = make('div', undefined, 'q-grid');
+  topic.items.forEach((_, localIndex) => {
+    const index = first + localIndex;
+    const button = make('button', index + 1, 'q-index');
+    button.id = 'question-index-' + index;
+    button.type = 'button';
+    button.addEventListener('click', () => jump(index));
+    group.append(button);
+  });
+  byId('question-grid').append(heading, group);
+  first += topic.items.length;
+}
+
+byId('start').addEventListener('click', start);
+byId('reset').addEventListener('click', () => ask('Làm lại?', 'Các lựa chọn và điểm của lượt hiện tại sẽ bị xóa.', 'Làm lại', reset));
+byId('restart').addEventListener('click', reset);
+byId('previous').addEventListener('click', () => jump(state.current - 1));
+byId('next').addEventListener('click', () => {
+  if (state.current + 1 < total) jump(state.current + 1);
+  else if (!state.submitted) submit();
+});
+byId('finish').addEventListener('click', submit);
+byId('review-all').addEventListener('click', () => jump(0));
+byId('back-summary').addEventListener('click', () => show('result'));
+show(view, false);
+</script>
+</body>
+</html>
